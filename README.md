@@ -56,9 +56,10 @@ ride height rebuilds the grid while the flow keeps running. Details: [How it wor
 
 ## Build
 
-Developer PowerShell for VS 2026, with `VCPKG_ROOT` set (vcpkg installs glad, GLFW, ImGui, glm, cgltf, stb):
+Open the **x64 Native Tools Command Prompt for VS 2026** (CUDA needs the 64-bit compiler; the Developer PowerShell sets up
+the 32-bit one by default). In the project folder, with `VCPKG_ROOT` set (vcpkg installs glad, GLFW, ImGui, glm, cgltf, stb):
 
-```powershell
+```bat
 cmake --preset default
 cmake --build build
 ```

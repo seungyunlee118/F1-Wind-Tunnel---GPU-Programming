@@ -1,4 +1,4 @@
-﻿# Build (Developer PowerShell for VS 2026, VCPKG_ROOT set):
+﻿# Build (x64 Native Tools Command Prompt for VS 2026, VCPKG_ROOT set):
 #   cmake --preset default
 #   cmake --build build
 cmake_minimum_required(VERSION 3.28)

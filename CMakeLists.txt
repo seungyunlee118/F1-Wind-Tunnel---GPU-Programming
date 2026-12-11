@@ -7,7 +7,9 @@ project(wind_tunnel LANGUAGES CXX CUDA)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CUDA_STANDARD 20)
-set(CMAKE_CUDA_ARCHITECTURES 120)   # RTX 5070 Laptop = Blackwell (sm_120)
+# GPU code for each generation: 75 = RTX 20 / GTX 16, 86 = RTX 30, 89 = RTX 40, 120 = RTX 50 (the
+# laptop this was developed on). The program picks the one for its GPU; one number alone builds faster.
+set(CMAKE_CUDA_ARCHITECTURES 75 86 89 120)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)

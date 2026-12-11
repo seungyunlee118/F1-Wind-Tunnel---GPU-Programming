@@ -55,8 +55,9 @@ cmake --build build
 ```
 
 Requirements: Windows, CUDA 13, a CPU with AVX2, and an NVIDIA GPU with about 4 GB of free memory.
-The build is set for compute capability 12.0 (RTX 50 series), the only one tested. For another GPU change
-`CMAKE_CUDA_ARCHITECTURES` in `CMakeLists.txt`, for example to 89 for the RTX 40 series or 86 for the RTX 30 series.
+The build covers the GTX 16, RTX 20, 30, 40 and 50 series (`CMAKE_CUDA_ARCHITECTURES` in `CMakeLists.txt`); it has
+been run only on an RTX 5070 Laptop. On a slower GPU, or one with less memory, start with a coarser grid:
+`--length 192`.
 
 The car model is included (`assets/aston_martin_f1_amr23_2023.glb`, 54 MB; by Redgrund, CC BY 4.0, see
 [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md)).

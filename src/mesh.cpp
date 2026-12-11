@@ -58,6 +58,13 @@ bool load_gltf(const std::string& path, Mesh& mesh, std::string& error) {
         error = "cannot load the buffers of " + path;
         return false;
     }
+    // The sizes, offsets and vertex indices in the file are used below as they are: reject a damaged file
+    // whose accessors, indices or images reach past their data instead of reading out of bounds.
+    if (cgltf_validate(data) != cgltf_result_success) {
+        cgltf_free(data);
+        error = path + " is damaged (its data does not match its header)";
+        return false;
+    }
 
     std::map<const cgltf_image*, int> texture_cache;
     for (cgltf_size ni = 0; ni < data->nodes_count; ni++) {

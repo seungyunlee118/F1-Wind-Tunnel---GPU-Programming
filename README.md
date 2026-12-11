@@ -45,6 +45,15 @@ behind the cockpit and airbox and covers the rear wing.
 Top: the live window. Bottom: a section through the wing after 6000 steps at 250 km/h (default grid, one
 run each); the rear wing's drag coefficient falls from 0.065 to 0.051.
 
+## Architecture
+
+![Architecture: start-up, the solver split between GPU and CPU, and the drawing](docs/images/architecture.png)
+
+The car model is turned into a grid once at start-up. After that the program repeats two things: the
+solver moves the air one time step, with the GPU computing the front ~80 % of the tunnel and the CPU the
+rest at the same time, and the GPU draws the result straight from its own memory. Changing the DRS or the
+ride height rebuilds the grid while the flow keeps running. Details: [How it works](#how-it-works).
+
 ## Build
 
 Developer PowerShell for VS 2026, with `VCPKG_ROOT` set (vcpkg installs glad, GLFW, ImGui, glm, cgltf, stb):

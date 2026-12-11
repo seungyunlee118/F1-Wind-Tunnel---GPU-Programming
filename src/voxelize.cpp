@@ -83,17 +83,21 @@ VoxelStats build_flags(const Domain& d, const Mesh& car, std::vector<uint8_t>& f
     // 4) Frontal area (looking along x) and height of the car, for force coefficients and seeding.
     size_t area = 0;
     int top = 0;
-#pragma omp parallel for reduction(+ : area) reduction(max : top)
-    for (int z = 0; z < d.nz; z++)
+#pragma omp parallel for reduction(+ : area)
+    for (int z = 0; z < d.nz; z++) {
+        int plane_top = 0;   // the highest car cell in this plane
         for (int y = 0; y < d.ny; y++)
             for (int x = 0; x < d.nx; x++) {
                 const size_t n = d.index(x, y, z);
                 if (flags[n] == CELL_SOLID || (!touched.empty() && touched[n] == CELL_SOLID)) {
                     area++;
-                    top = std::max(top, y);
+                    plane_top = y;
                     break;
                 }
             }
+#pragma omp critical
+        top = std::max(top, plane_top);
+    }
     st.frontal_area = area;
     st.car_top = top;
     return st;

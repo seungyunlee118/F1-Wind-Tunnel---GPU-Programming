@@ -379,6 +379,7 @@ int main(int argc, char** argv) {
     if (!parse(argc, argv, opt)) return 1;
     // While waiting for the GPU, sleep instead of spinning: no CPU core burns in a busy-wait.
     CUDA_CHECK(cudaSetDeviceFlags(cudaDeviceScheduleBlockingSync));
+    _putenv_s("OMP_WAIT_POLICY", "passive");   // the same for the OpenMP threads between loops
     nvtxNameOsThreadA(GetCurrentThreadId(), "main: solver control + OpenGL");
     if (opt.validate == "sphere") return validate_sphere(opt);
     if (opt.lift < 0.f) opt.lift = opt.spin_wheels ? 0.f : 1.5f;

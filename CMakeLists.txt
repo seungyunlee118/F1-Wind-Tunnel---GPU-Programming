@@ -15,8 +15,6 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# MSVC's default OpenMP is 2.0; the LLVM runtime gives OpenMP 3.1+ (max reductions, simd).
-set(OpenMP_RUNTIME_MSVC "llvm")
 find_package(OpenMP REQUIRED)
 find_package(CUDAToolkit REQUIRED)
 find_package(OpenGL REQUIRED)
@@ -48,7 +46,10 @@ target_link_libraries(wind_tunnel PRIVATE
   imgui::imgui
   glm::glm
   OpenGL::GL
+  delayimp
 )
+# Load the OpenMP runtime at its first use: it reads OMP_WAIT_POLICY, which main() sets, while loading.
+target_link_options(wind_tunnel PRIVATE /DELAYLOAD:vcomp140.dll)
 target_compile_options(wind_tunnel PRIVATE
   $<$<COMPILE_LANGUAGE:CUDA>:--use_fast_math -lineinfo --expt-relaxed-constexpr -Xcompiler=/Zc:preprocessor>
   $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:MSVC>>:/O2 /utf-8 /W3>

@@ -5,7 +5,7 @@
 - Author: Redgrund — https://sketchfab.com/redgrund
 - Source: https://sketchfab.com/3d-models/aston-martin-f1-amr23-2023-f6ba825a43b146a9b669934a4e1fd529
 - License: CC BY 4.0 — http://creativecommons.org/licenses/by/4.0/
-- File: `aston_martin_f1_amr23_2023.glb` (not committed, 54 MB; download it from the source link)
+- File: `aston_martin_f1_amr23_2023.glb` (54 MB, unchanged, as downloaded from the source link)
 
 Derived files made with `tools/make_side_mask.py` (geometry only, no textures):
 

@@ -54,9 +54,12 @@ cmake --preset default
 cmake --build build
 ```
 
-Requirements: CUDA 13, an NVIDIA GPU with compute capability 12.0 (change `CMAKE_CUDA_ARCHITECTURES` for others).
-The car model is not in the repository (54 MB): download it from the link in
-[assets/ATTRIBUTION.md](assets/ATTRIBUTION.md) and save it as `assets/aston_martin_f1_amr23_2023.glb`.
+Requirements: Windows, CUDA 13, a CPU with AVX2, and an NVIDIA GPU with about 4 GB of free memory.
+The build is set for compute capability 12.0 (RTX 50 series), the only one tested. For another GPU change
+`CMAKE_CUDA_ARCHITECTURES` in `CMakeLists.txt`, for example to 89 for the RTX 40 series or 86 for the RTX 30 series.
+
+The car model is included (`assets/aston_martin_f1_amr23_2023.glb`, 54 MB; by Redgrund, CC BY 4.0, see
+[assets/ATTRIBUTION.md](assets/ATTRIBUTION.md)).
 
 ## Run
 
